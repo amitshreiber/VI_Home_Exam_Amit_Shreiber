@@ -78,7 +78,7 @@ All features are computed **after** filtering rows to `timestamp ≤ observation
 - **Temporal patterns:** early vs late period counts, time-of-day buckets
 - **Rates and shares:** share of late activity, average per active day
 - **Spans:** first→last event span (per source)
--
+
 
 Recency is always computed as `observation_end − last_event_time` (days)
 . No features use any data beyond `observation_end`.
