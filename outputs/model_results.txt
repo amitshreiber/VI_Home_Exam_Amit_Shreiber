@@ -1,0 +1,137 @@
+/Users/amitamit1/PycharmProjects/Vi/.venv/bin/python /Users/amitamit1/PycharmProjects/Vi/run_pipeline.py 
+Loading datasets...
+2025-11-08 06:00:57.909 | INFO     | __main__:main:29 - STEP 1: LOADING DATA
+Loaded 10000 members
+  - Web visits: 259,340 records
+  - App sessions: 97,789 records
+  - Claims: 64,576 records
+
+Validating data...
+Web visits range: 2025-07-01 00:00:01 to 2025-07-14 23:59:49
+App usage range: 2025-07-01 00:00:00 to 2025-07-14 23:59:51
+Observation window: 13 days
+
+Churn rate: 20.21%
+Validation complete.
+2025-11-08 06:00:58.251 | INFO     | __main__:main:36 - STEP 2: PROCESSING DATA
+2025-11-08 06:00:58.251 | INFO     | data_loader:get_time_now:95 - Time Now (T_NOW): 2025-07-14 23:59:51
+2025-11-08 06:00:58.252 | INFO     | data_processor:process:33 - Processing data to member level
+2025-11-08 06:00:58.258 | INFO     | data_processor:filter_data_after_observation_end:442 - Before filtering data after observation end date = 2025-07-11 23:59:51, web data  has 259340 rows, after filtering, it has 203972 rows
+2025-11-08 06:01:01.415 | INFO     | data_processor:filter_data_after_observation_end:442 - Before filtering data after observation end date = 2025-07-11 23:59:51, app data  has 97789 rows, after filtering, it has 76907 rows
+2025-11-08 06:01:02.106 | INFO     | data_processor:filter_data_after_observation_end:442 - Before filtering data after observation end date = 2025-07-11 23:59:51, claims data  has 64576 rows, after filtering, it has 50879 rows
+2025-11-08 06:01:02.129 | INFO     | data_processor:process:53 - Created dataset aggregated by member_id: (10000, 43)
+2025-11-08 06:01:02.129 | INFO     | data_processor:process:54 -   - Features: 42
+2025-11-08 06:01:02.129 | INFO     | __main__:main:45 - STEP 3: FEATURE ENGINEERING
+2025-11-08 06:01:02.165 | INFO     | feature_engineer:create_features:42 - Features added: 46
+2025-11-08 06:01:02.165 | INFO     | __main__:main:51 - STEP 4: TEMPORAL TRAIN/EVAL/TEST SPLIT
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_validate_split:243 - Datasets are valid
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_log_split_info:304 - 3-way split - train: 0.7, eval: 0.15
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_log_split_info:308 - Train cutoff: 2024-12-28 07:12:00, Eval cutoff: 2025-03-16 00:00:00
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_log_split_info:312 - Dataset size: 10000 → train: 7000, eval: 1521, test: 1479
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_log_split_info:316 - Actual proportions - train: 0.7, eval: 0.15, test: 0.15
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_log_split_info:329 - Train dates: 2024-01-01 00:00:00 - 2024-12-28 00:00:00
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_log_split_info:330 - Eval dates:  2024-12-29 00:00:00 - 2025-03-16 00:00:00
+2025-11-08 06:01:02.168 | INFO     | datasets_splitter:_log_split_info:331 - Test dates:  2025-03-17 00:00:00 - 2025-05-31 00:00:00
+2025-11-08 06:01:02.173 | INFO     | datasets_splitter:_build_datasets:279 - Built Datasets
+2025-11-08 06:01:02.173 | INFO     | __main__:main:76 - 
+Final dataset shapes:
+2025-11-08 06:01:02.173 | INFO     | __main__:main:77 -   X_train: (7000, 73), y_train: (7000,)
+2025-11-08 06:01:02.173 | INFO     | __main__:main:79 -   X_eval:  (1521, 73), y_eval: (1521,)
+2025-11-08 06:01:02.173 | INFO     | __main__:main:80 -   X_test:  (1479, 73), y_test: (1479,)
+2025-11-08 06:01:02.173 | INFO     | __main__:main:83 - STEP 5: TRAINING MODEL
+2025-11-08 06:01:02.173 | INFO     | model_trainer:train:29 - Training CatBoost model
+2025-11-08 06:01:02.173 | INFO     | model_trainer:train:30 - Training set: 7,000 samples
+2025-11-08 06:01:02.173 | INFO     | model_trainer:train:33 - Validation set: 1,521 samples
+Learning rate set to 0.025445
+0:	test: 0.5653926	best: 0.5653926 (0)	total: 60.8ms	remaining: 5m 4s
+Stopped by overfitting detector  (20 iterations wait)
+
+bestTest = 0.5992415542
+bestIteration = 30
+
+Shrink model to first 31 iterations.
+2025-11-08 06:01:02.440 | INFO     | model_trainer:train:52 - using the eval data, the optimal number of iteration is:30
+2025-11-08 06:01:02.440 | INFO     | model_trainer:train:57 - Training complete.
+2025-11-08 06:01:02.440 | INFO     | __main__:main:94 - STEP 6: MODEL EVALUATION
+
+============================================================
+BASELINE MODEL (Constant Predictor)
+============================================================
+Strategy: Predict training prevalence for all members
+Training prevalence: 16.99%
+Baseline AUC: 0.5000
+============================================================
+
+
+============================================================
+MODEL PERFORMANCE: TEST SET
+============================================================
+Dataset size:        1,479 samples
+Positive class:      472 churners (31.91%)
+------------------------------------------------------------
+ROC-AUC:             0.5970
+PR-AUC:              0.4100
+============================================================
+
+
+============================================================
+LIFT ANALYSIS - Top-K Performance
+============================================================
+Total samples: 1,479 | Total churners: 472 (31.91%)
+------------------------------------------------------------
+   K% |       N |  Churners | Precision |  Recall |   Lift
+------------------------------------------------------------
+    1% |    14.0 |       9.0 |    64.29% |    1.9% |   2.01x
+    5% |    73.0 |      40.0 |    54.79% |    8.5% |   1.72x
+   10% |   147.0 |      69.0 |    46.94% |   14.6% |   1.47x
+   20% |   295.0 |     127.0 |    43.05% |   26.9% |   1.35x
+   50% |   739.0 |     277.0 |    37.48% |   58.7% |   1.17x
+  100% | 1,479.0 |     472.0 |    31.91% |  100.0% |   1.00x
+============================================================
+
+
+============================================================
+LIFT ANALYSIS - Top-K Performance
+============================================================
+Total samples: 1,479 | Total churners: 472 (31.91%)
+------------------------------------------------------------
+   K% |       N |  Churners | Precision |  Recall |   Lift
+------------------------------------------------------------
+    1% |    14.0 |       9.0 |    64.29% |    1.9% |   2.01x
+    5% |    73.0 |      40.0 |    54.79% |    8.5% |   1.72x
+   10% |   147.0 |      69.0 |    46.94% |   14.6% |   1.47x
+   20% |   295.0 |     127.0 |    43.05% |   26.9% |   1.35x
+   50% |   739.0 |     277.0 |    37.48% |   58.7% |   1.17x
+  100% | 1,479.0 |     472.0 |    31.91% |  100.0% |   1.00x
+============================================================
+
+2025-11-08 06:01:02.629 | INFO     | __main__:main:117 - STEP 7: EXPORTING TOP N MEMBERS FOR OUTREACH
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:63 - 
+============================================================
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:64 - TOP 150 OUTREACH RECOMMENDATIONS
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:65 - ============================================================
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:66 - Total members scored: 1,479
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:67 - Top N for outreach: 150 (10.1%)
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:68 - Churn score range: 0.556 - 0.628
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:71 - Average score (top 150): 0.579
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:72 - 
+Saved to: outputs/top_n_outreach.csv
+2025-11-08 06:01:02.636 | INFO     | outreach_exporter:export_top_n_outreach:73 - ============================================================
+
+2025-11-08 06:01:02.636 | INFO     | __main__:main:142 - PIPELINE COMPLETE
+
+############################################################
+                     PIPELINE COMPLETE                      
+############################################################
+
+Key Results:
+  • Baseline AUC:     0.5000
+  • Model ROC-AUC:    0.5970
+  • Improvement:      +0.0970
+  • Top N outreach:   150 members
+
+Outputs:
+############################################################
+
+
+Process finished with exit code 0
